@@ -6,6 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ghost" />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='900' font-size='36'%3EG%3C/text%3E%3Ccircle cx='50' cy='50' r='6' fill='%23E1252C'/%3E%3C/svg%3E" />
   <title>Ghost — Assistente Vocale &amp; Controllo Windows/iOS</title>
   <style>
     :root {
@@ -3015,7 +3017,7 @@
         flashEl('act-card-' + name);
         if (state.platformMode === 'ios') {
           const target = state.iosActions[name] || DEFAULT_IOS_ACTIONS[name];
-          launchIos(target, name);
+          launchIos(target, t.actLabels[name] || t.mediaLabels[name] || name);
           return;
         }
         const lbl = t.actLabels[name] || t.mediaLabels[name] || name;
@@ -3325,6 +3327,7 @@
         if (/^(prossima traccia|traccia successiva|piste suivante|siguiente canción|next track)$/.test(clean)) return 'media_next';
         if (/^(traccia precedente|piste précédente|canción anterior|previous track)$/.test(clean)) return 'media_prev';
         if (/^(screenshot|cattura schermo|fai uno screenshot|capture|captura)$/.test(clean)) return 'screenshot';
+        if (/^(copia testo|copia selezione|copier texte|copier sélection|copiar texto|copy text|copy selection)$/.test(clean)) return 'copy';
         if (/^(incolla|coller|pegar|paste)$/.test(clean)) return 'paste';
         if (/^(annulla|annuler|deshacer|undo)$/.test(clean)) return 'undo';
         if (/^(salva|enregistrer|guardar|save)$/.test(clean)) return 'save';
@@ -3504,10 +3507,18 @@
           else replyAssistant(t.timerRemaining(formatDuration(Math.max(0, Math.ceil((state.timerEnd - Date.now()) / 1000)))));
           return;
         }
-        const tMatch = clean.match(/(?:imposta\s+(?:un\s+)?|metti\s+(?:un\s+)?)?(?:timer|minuteur|temporizador)\s+(?:di\s+|de\s+|for\s+|per\s+|da\s+)?(\d+|uno|un|una|one)\s*(secondi|secondo|sec|s|secondes|segundos|seconds|minuti|minuto|min|m|minutes|minutos|ore|ora|h|heures|horas|hours)/i);
+        const TIMER_WORDS = {
+          uno:1,un:1,una:1,one:1, due:2,deux:2,dos:2,two:2, tre:3,trois:3,tres:3,three:3,
+          quattro:4,quatre:4,cuatro:4,four:4, cinque:5,cinq:5,cinco:5,five:5,
+          sei:6,six:6,seis:6, sette:7,sept:7,siete:7,seven:7, otto:8,huit:8,ocho:8,eight:8,
+          nove:9,neuf:9,nueve:9,nine:9, dieci:10,dix:10,diez:10,ten:10,
+          quindici:15,quinze:15,quince:15,fifteen:15, venti:20,vingt:20,veinte:20,twenty:20,
+          trenta:30,trente:30,treinta:30,thirty:30
+        };
+        const tMatch = clean.match(/(?:imposta\s+(?:un\s+)?|metti\s+(?:un\s+)?)?(?:timer|minuteur|temporizador)\s+(?:di\s+|de\s+|for\s+|per\s+|da\s+)?(\d+|[a-zà-ù]+)\s*(secondi|secondo|sec|s|secondes|segundos|seconds|minuti|minuto|min|m|minutes|minutos|ore|ora|h|heures|horas|hours)/i);
         if (tMatch) {
           const rawQty = tMatch[1].toLowerCase();
-          const qty = /^\d+$/.test(rawQty) ? parseInt(rawQty, 10) : 1;
+          const qty = /^\d+$/.test(rawQty) ? parseInt(rawQty, 10) : (TIMER_WORDS[rawQty] || 0);
           const unit = tMatch[2].toLowerCase();
           let mult = 60;
           if (/^s/.test(unit)) mult = 1;
@@ -3698,6 +3709,7 @@
         if (/^(note|notes|notas)$/.test(clean)) return { type: 'tab', val: 'notes' };
         if (/^(windows)$/.test(clean)) return { type: 'platform', val: 'windows' };
         if (/^(ios|iphone|ipad)$/.test(clean)) return { type: 'platform', val: 'ios' };
+        if (/^(copia|copier|copiar|copy)$/.test(clean)) return { type: 'action', val: 'copy' };
         const act = detectWindowsAction(clean);
         if (act) return { type: 'action', val: act };
         for (const tok of clean.split(/\s+/)) {
@@ -4004,6 +4016,10 @@
       window.addEventListener('pagehide', handlePageExit);
 
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !$('settings-modal').classList.contains('hidden')) {
+          $('settings-modal').classList.add('hidden');
+          return;
+        }
         const tag = document.activeElement?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         if (e.code === 'Space' && state.activeTab === 'assistant') {
@@ -4088,7 +4104,7 @@
       }
 
       async function detectBackend() {
-        if (location.protocol === 'http:' || location.protocol === 'https:') {
+        if (HAS_API_TOKEN && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
           try {
             const res = await apiFetch('/ping');
             if (res.ok) {
