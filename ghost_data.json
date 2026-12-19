@@ -1,0 +1,149 @@
+{
+  "updatedAt": 1797684039906,
+  "lang": "it",
+  "activeTab": "control",
+  "platformMode": "windows",
+  "handsFree": true,
+  "autoSpeak": true,
+  "ctrlSpeak": true,
+  "voiceURI": "Google italiano",
+  "pace": 0.96,
+  "pitch": 0.95,
+  "messages": [
+    {
+      "role": "assistant",
+      "text": "Bonjour ! Je suis Ghost, votre application vocale unifiée sans clé API. Appuyez sur le bouton rouge ou Espace pour parler : contrôle Windows et iOS, calculs, conversions, minuteurs, notes vocales et nettoyage Word.",
+      "time": "19:29"
+    },
+    {
+      "role": "assistant",
+      "text": "Il est 19:30. Nous sommes le vendredi 18 décembre 2026.",
+      "time": "19:30"
+    },
+    {
+      "role": "assistant",
+      "text": "RAM libre : 2.6 Go / 7.7 Go (66%).",
+      "time": "19:30"
+    },
+    {
+      "role": "user",
+      "text": "bonjour",
+      "time": "09:04"
+    },
+    {
+      "role": "assistant",
+      "text": "Bonjour ! Je suis Ghost, prête à vous écouter.",
+      "time": "09:04"
+    },
+    {
+      "role": "user",
+      "text": "tu m'écoutes",
+      "time": "09:04"
+    },
+    {
+      "role": "assistant",
+      "text": "J'ai entendu \"tu m'écoutes\". Essayez \"cherche tu m'écoutes\", \"note tu m'écoutes\" ou \"guide\".",
+      "time": "09:04"
+    },
+    {
+      "role": "user",
+      "text": "quelle heure est-il",
+      "time": "09:04"
+    },
+    {
+      "role": "assistant",
+      "text": "Il est 09:04. Nous sommes le samedi 19 décembre 2026.",
+      "time": "09:04"
+    },
+    {
+      "role": "user",
+      "text": "informations sur Paris",
+      "time": "09:04"
+    },
+    {
+      "role": "assistant",
+      "text": "J'ai entendu \"informations sur Paris\". Essayez \"cherche informations sur Paris\", \"note informations sur Paris\" ou \"guide\".",
+      "time": "09:04"
+    },
+    {
+      "role": "user",
+      "text": "cherche informations sur Paris",
+      "time": "09:05"
+    },
+    {
+      "role": "assistant",
+      "text": "Ouverture de la recherche Google pour : \"informations sur Paris\".",
+      "time": "09:05"
+    }
+  ],
+  "notes": [
+    {
+      "text": "Buongiorno",
+      "time": "17/12/2026, 15:07:06"
+    }
+  ],
+  "winLabels": {
+    "0": "Google",
+    "1": "Windows",
+    "2": "Gemini",
+    "3": "YouTube",
+    "4": "Call of Duty",
+    "5": "Film e Serie",
+    "6": "Gmail",
+    "7": "Telefono",
+    "8": "Archivio",
+    "9": "Lingua"
+  },
+  "iosSlots": {
+    "0": {
+      "name": "Comandi Rapidi",
+      "target": "shortcuts://"
+    },
+    "1": {
+      "name": "Word",
+      "target": "ms-word://"
+    },
+    "2": {
+      "name": "Foto",
+      "target": "photos-redirect://"
+    },
+    "3": {
+      "name": "Note",
+      "target": "mobilenotes://"
+    },
+    "4": {
+      "name": "Mail",
+      "target": "message://"
+    },
+    "5": {
+      "name": "WhatsApp",
+      "target": "whatsapp://"
+    },
+    "6": {
+      "name": "Gemini",
+      "target": "googlegemini://"
+    },
+    "7": {
+      "name": "Calendario",
+      "target": "calshow://"
+    },
+    "8": {
+      "name": "Mappe",
+      "target": "maps://"
+    },
+    "9": {
+      "name": "Impostazioni",
+      "target": "App-prefs:"
+    }
+  },
+  "iosActions": {
+    "minimize": "Vai alla Home",
+    "maximize": "Luminosita Alta",
+    "desktop": "Vai alla Home",
+    "switch": "App Precedente",
+    "taskview": "App Precedente",
+    "snap_left": "Split View",
+    "snap_right": "Split View",
+    "close": "Blocca Schermo"
+  }
+}
