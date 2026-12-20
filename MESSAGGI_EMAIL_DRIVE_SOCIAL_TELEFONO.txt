@@ -1,0 +1,155 @@
+========================================================================
+   🎁  GHOST v1.1 — GUIDA INVIO & MESSAGGI PRONTI (VERSIONE REGALO)
+   Per Email · Google Drive · Social · Telefono (WhatsApp / Telegram / SMS)
+   Autore: Emanuele Zavagnin (2026) · Licenza MIT
+========================================================================
+
+LINK PORTALE ONLINE (dopo aver attivato GitHub Pages):
+https://emanuelezavagnin-ops.github.io/Ghost/
+
+REPOSITORY GITHUB:
+https://github.com/emanuelezavagnin-ops/Ghost
+
+========================================================================
+1. COME ATTIVARE IL LINK UNICO SU GITHUB PAGES (2 MINUTI)
+========================================================================
+1. Apri https://github.com/emanuelezavagnin-ops/Ghost
+2. Carica tutti i 14 file della cartella "1_PER_GITHUB_E_SOCIAL" dentro
+   il repository (Add file -> Upload files -> Commit changes).
+3. Vai su Settings -> Pages -> Branch: seleziona "main" e "/ (root)"
+   -> clicca Save.
+4. Dopo 1-2 minuti il tuo portale Regalo è online su:
+   https://emanuelezavagnin-ops.github.io/Ghost/
+   (Include il pulsante "🎁 Condividi questo regalo" per farlo girare!)
+
+========================================================================
+2. COME CONDIVIDERE SU GOOGLE DRIVE (1 MINUTO)
+========================================================================
+1. Apri Google Drive -> "+ Nuovo" -> "Nuova cartella": chiamala
+   "Ghost_v1.1_Regalo".
+2. Carica dentro i file principali (BIGLIETTO_REGALO.txt, Ghost.bat,
+   Ghost_Android.html, Ghost_iOS.html, LICENSE) e lo ZIP completo.
+3. Clic destro sulla cartella -> Condividi -> Condividi.
+4. Accesso generale: "Chiunque abbia il link" -> Ruolo: "Visualizzatore".
+5. Clicca "Copia link" e usalo nei messaggi qui sotto!
+
+========================================================================
+3. TESTI PRONTI PER EMAIL (GMAIL / OUTLOOK)
+========================================================================
+
+--- [🇮🇹 EMAIL ITALIANO — CON LINK (ZERO BLOCCHI)] ---
+Oggetto: 🎁 Un regalo per te: Ghost v1.1 (Assistente Vocale gratuito · Windows, Android & iOS)
+
+Ciao!
+Ti faccio un piccolo regalo: ho creato Ghost v1.1, un assistente vocale
+leggero, 100% gratuito, locale e senza nessuna chiave API né account.
+
+Funziona su Windows, Android e iPhone/iPad:
+• Comandi vocali e controllo rapido finestre/app (IT, FR, ES, EN)
+• Calcoli, conversioni di unità, timer e note dettate a voce
+• Lettore vocale e pulitore testi pronto per Microsoft Word
+
+Puoi usarlo o scaricarlo subito da qui:
+👉 https://emanuelezavagnin-ops.github.io/Ghost/
+(Oppure dal link Google Drive: [INCOLLA QUI IL LINK DRIVE])
+
+È Open Source con Licenza MIT: sei libero di usarlo, personalizzarlo e
+regalarlo a chi vuoi.
+
+Un caro saluto,
+Emanuele Zavagnin
+
+--- [🇫🇷 EMAIL FRANÇAIS — AVEC LIEN (ZÉRO BLOCAGE)] ---
+Objet : 🎁 Un cadeau pour vous : Ghost v1.1 (Assistant Vocal gratuit · Windows, Android & iOS)
+
+Bonjour,
+Je vous offre Ghost v1.1 : un assistant vocal complet, léger, 100 %
+gratuit et local, sans compte, sans abonnement et sans aucune clé API.
+
+Il fonctionne sur Windows, Android et iPhone/iPad :
+• Commandes vocales et contrôle rapide des fenêtres/applications (FR, IT, ES, EN)
+• Calculs, conversions d'unités, minuteur et bloc-notes dicté à la voix
+• Lecteur vocal et nettoyeur de texte prêt pour Microsoft Word
+
+Vous pouvez l'ouvrir ou le télécharger directement ici :
+👉 https://emanuelezavagnin-ops.github.io/Ghost/
+(Ou via Google Drive : [COLLEZ ICI LE LIEN DRIVE])
+
+Il est distribué sous licence libre MIT : libre d'utilisation et de partage.
+
+Bien cordialement,
+Emanuele Zavagnin
+
+--- [📧 NOTA SE ALLEGHI LO ZIP "Ghost_v1.1_Versione_Regalo_PER_EMAIL.zip"] ---
+IT: In allegato trovi il pacchetto completo! Per evitare il blocco di
+Gmail sui file .bat, su Windows ti basterà rinominare il file
+"Ghost_PER_EMAIL.bat.txt" in "Ghost.bat" e fare doppio clic (tutte le
+istruzioni sono in "LEGGIMI_PER_AVVIARE_DA_EMAIL.txt").
+
+FR : Vous trouverez le pack cadeau en pièce jointe ! Pour éviter le
+blocage des messageries sur les fichiers .bat, il suffit sur Windows de
+renommer « Ghost_PER_EMAIL.bat.txt » en « Ghost.bat » puis de faire un
+double-clic (guide inclus dans « LEGGIMI_PER_AVVIARE_DA_EMAIL.txt »).
+
+========================================================================
+4. TESTI PRONTI PER SOCIAL (FACEBOOK · LINKEDIN · X · INSTAGRAM)
+========================================================================
+
+--- [🇮🇹 POST FACEBOOK / LINKEDIN] ---
+🎁 Un regalo Open Source per tutti: Ghost v1.1!
+Ho realizzato un assistente vocale e pannello di controllo rapido per
+Windows, Android e iPhone/iPad:
+✅ 100% gratuito (Licenza MIT)
+✅ Zero account, zero abbonamenti, zero chiavi API
+✅ 100% locale e trasparente (tutto il codice leggibile in chiaro)
+✅ 4 lingue integrate: Italiano, Francese, Spagnolo e Inglese
+
+Provalo subito dal telefono o scaricalo per Windows qui:
+👉 https://emanuelezavagnin-ops.github.io/Ghost/
+
+Condividilo pure con chi può trovarlo utile!
+#OpenSource #MIT #Ghost #AssistenteVocale #Windows #Android #iOS
+
+--- [🇫🇷 POST FACEBOOK / LINKEDIN (FRANCE)] ---
+🎁 Un cadeau Open Source pour tout le monde : Ghost v1.1 !
+J'ai créé un assistant vocal et contrôleur rapide pour Windows, Android
+et iPhone/iPad, offert gratuitement avec gratitude :
+✅ 100 % gratuit et libre (Licence MIT)
+✅ Zéro compte, zéro abonnement, zéro clé API
+✅ 100 % local et transparent (code source entièrement lisible)
+✅ 4 langues intégrées : Français, Italien, Espagnol et Anglais
+
+Essayez-le directement sur smartphone ou téléchargez-le pour Windows :
+👉 https://emanuelezavagnin-ops.github.io/Ghost/
+
+N'hésitez pas à partager ce cadeau autour de vous !
+#OpenSource #LicenceMIT #Ghost #AssistantVocal #France #Windows #Android #iOS
+
+--- [INSTAGRAM / TIKTOK BIO] ---
+🎁 Ghost v1.1 · Assistente Vocale Gratuito (Windows · Android · iOS · Zero API) 👇
+https://emanuelezavagnin-ops.github.io/Ghost/
+
+========================================================================
+5. TESTI PRONTI PER TELEFONO (WHATSAPP · TELEGRAM · SMS)
+========================================================================
+
+--- [🇮🇹 WHATSAPP / TELEGRAM] ---
+Ciao! 🎁 Ti regalo *Ghost v1.1*, un assistente vocale 100% gratuito e
+locale (senza account né chiavi API) che funziona su PC Windows, Android
+e iPhone!
+Aprilo subito da qui:
+👉 https://emanuelezavagnin-ops.github.io/Ghost/
+(Su Android/iPhone puoi aggiungerlo alla schermata Home come un'app!)
+
+--- [🇫🇷 WHATSAPP / TELEGRAM] ---
+Bonjour ! 🎁 Je vous offre *Ghost v1.1*, un assistant vocal 100 %
+gratuit et local (sans compte ni clé API) pour Windows, Android et
+iPhone !
+Ouvrez-le directement ici :
+👉 https://emanuelezavagnin-ops.github.io/Ghost/
+(Sur Android/iPhone, vous pouvez l'ajouter à l'écran d'accueil !)
+
+--- [📱 SMS BREVE (IT / FR)] ---
+IT: Regalo per te: Ghost v1.1, assistente vocale gratis (PC/Android/iOS, zero API): https://emanuelezavagnin-ops.github.io/Ghost/ - Emanuele
+FR: Cadeau pour vous : Ghost v1.1, assistant vocal gratuit (PC/Android/iOS, zero API) : https://emanuelezavagnin-ops.github.io/Ghost/ - Emanuele
+========================================================================

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Ghost" />
   <meta name="theme-color" content="#09090B" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='900' font-size='36'%3EG%3C/text%3E%3Ccircle cx='50' cy='50' r='6' fill='%23E1252C'/%3E%3C/svg%3E" />
-  <title>Ghost — Assistente Vocale &amp; Controllo Windows/iOS</title>
+  <title>Ghost — Un regalo da Emanuele Zavagnin</title>
   <style>
     :root {
       --white: #FFFFFF;
@@ -1230,7 +1230,7 @@
             <button id="btn-cancel-timer" type="button" aria-label="Stop timer">×</button>
           </span>
         </div>
-        <div class="brand-sub" id="ui-subtitle">Assistente Vocale Locale · Windows &amp; iOS</div>
+        <div class="brand-sub" id="ui-subtitle">Assistente Vocale Locale · Un regalo da Emanuele Zavagnin (MIT)</div>
       </div>
     </div>
 
@@ -1481,6 +1481,8 @@
 
         <div class="tip-box" id="json-storage-status" style="margin-top:0;"></div>
 
+        <div class="tip-box" id="oss-credit-box" style="margin-top:0;background:#09090B;color:#FFFFFF;border-left:3px solid #E1252C;"></div>
+
         <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
           <button id="btn-test-voice" class="btn-red" type="button"></button>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1488,7 +1490,15 @@
             <button id="btn-import-json" class="btn-outline" type="button" style="font-size:12px;padding:8px 10px;"></button>
           </div>
           <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
-          <button id="btn-export-ios" class="btn-black" type="button"></button>
+          <div id="turnkey-win-box" class="hidden" style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--border);">
+            <span class="field-label" id="ui-turnkey-title" style="margin:2px 0 0;"></span>
+            <button id="btn-create-shortcut" class="btn-black" type="button"></button>
+            <button id="btn-export-github" class="btn-outline" type="button" style="border-color:var(--red);color:var(--red-dark);"></button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button id="btn-export-android" class="btn-black hidden" type="button" style="font-size:12px;padding:8px 10px;"></button>
+            <button id="btn-export-ios" class="btn-black" type="button" style="font-size:12px;padding:8px 10px;"></button>
+          </div>
           <button id="btn-clear-chat" class="btn-outline" type="button"></button>
         </div>
       </div>
@@ -1520,7 +1530,8 @@
           badgeWin: 'Windows Protetto',
           badgeLocal: 'Locale',
           badgeIos: 'iOS',
-          subtitle: 'Assistente Vocale Locale · Controllo Windows & iOS',
+          subtitle: 'Assistente Vocale Locale · Un regalo da Emanuele Zavagnin (MIT)',
+          ossCredit: '🎁 <strong style="color:#FFFFFF;">Un regalo da Emanuele Zavagnin (2026)</strong><br>Ghost v1.1 Chiavi in Mano (Windows, Android &amp; iOS). Software libero e gratuito (Licenza MIT), zero chiavi API, 100% locale.',
           tabAssistant: 'Assistente',
           tabControl: 'Controllo Windows & iOS',
           tabNotes: 'Note & Studio Word',
@@ -1549,7 +1560,15 @@
           pitchLabel: 'Tono della voce',
           paceNames: { '0.88': 'Calma', '0.96': 'Equilibrata', '1.08': 'Fluida' },
           testVoiceBtn: 'Ascolta voce di prova',
-          exportIosBtn: 'Esporta versione iOS (.html)',
+          exportIosBtn: 'Esporta iOS (.html)',
+          exportAndroidBtn: 'Esporta Android (.html)',
+          turnkeyTitle: 'Strumenti Chiavi in Mano (Windows)',
+          shortcutBtn: '🖥️ Crea Icona sul Desktop',
+          shortcutOk: 'Icona Ghost creata sul Desktop!',
+          shortcutErr: 'Impossibile creare l\'icona sul Desktop.',
+          githubBtn: '📦 Crea Cartella GitHub (13 file)',
+          githubOk: (p) => `Cartella GitHub pronta (13 file): ${p}`,
+          githubErr: 'Errore nella creazione della cartella GitHub.',
           exportJsonBtn: 'Backup (.json)',
           importJsonBtn: 'Ripristina (.json)',
           jsonStatusWin: '<strong>Salvataggio automatico JSON attivo:</strong> dati, note e configurazioni salvati in <code>ghost_data.json</code> nella cartella dell\'app.',
@@ -1557,8 +1576,8 @@
           jsonImported: 'Backup JSON ripristinato con successo.',
           jsonImportErr: 'File JSON non valido o danneggiato.',
           clearChatBtn: 'Cancella cronologia chat',
-          testVoicePhrase: 'Ciao, sono Ghost. Il controllo vocale per Windows e iOS è attivo e pronto ad aiutarti.',
-          welcomeMsg: 'Ciao! Sono Ghost, la tua applicazione vocale unificata senza chiave API. Premi il pulsante rosso o la barra spaziatrice per parlare: posso gestire Windows e iOS, fare calcoli e conversioni, impostare timer, salvare note vocali e ripulire testi per Word.',
+          testVoicePhrase: 'Ciao, sono Ghost, un regalo da Emanuele Zavagnin. Il controllo vocale è attivo e pronto ad aiutarti.',
+          welcomeMsg: 'Ciao! Sono Ghost, un regalo da Emanuele Zavagnin: gratuito, 100% locale e senza chiave API. Premi il pulsante rosso o la barra spaziatrice per parlare: posso gestire Windows e iOS, fare calcoli e conversioni, impostare timer, salvare note vocali e ripulire testi per Word.',
           youLabel: 'Tu',
           replay: 'Riascolta',
           copy: 'Copia',
@@ -1682,7 +1701,8 @@
           badgeWin: 'Windows Protégé',
           badgeLocal: 'Local',
           badgeIos: 'iOS',
-          subtitle: 'Assistante Vocale Locale · Contrôle Windows & iOS',
+          subtitle: 'Assistante Vocale Locale · Un cadeau d\'Emanuele Zavagnin (MIT)',
+          ossCredit: '🎁 <strong style="color:#FFFFFF;">Un cadeau d\'Emanuele Zavagnin (2026)</strong><br>Ghost v1.1 Clé en Main (Windows, Android &amp; iOS). Logiciel libre et gratuit (Licence MIT), zéro clé API, 100 % local.',
           tabAssistant: 'Assistante',
           tabControl: 'Contrôle Windows & iOS',
           tabNotes: 'Notes & Studio Word',
@@ -1711,7 +1731,15 @@
           pitchLabel: 'Hauteur de la voix',
           paceNames: { '0.88': 'Calme', '0.96': 'Équilibré', '1.08': 'Fluide' },
           testVoiceBtn: 'Écouter un exemple',
-          exportIosBtn: 'Exporter version iOS (.html)',
+          exportIosBtn: 'Exporter iOS (.html)',
+          exportAndroidBtn: 'Exporter Android (.html)',
+          turnkeyTitle: 'Outils Clé en Main (Windows)',
+          shortcutBtn: '🖥️ Créer une icône sur le Bureau',
+          shortcutOk: 'Icône Ghost créée sur le Bureau !',
+          shortcutErr: 'Impossible de créer le raccourci sur le Bureau.',
+          githubBtn: '📦 Créer le dossier GitHub (13 fichiers)',
+          githubOk: (p) => `Dossier GitHub prêt (13 fichiers) : ${p}`,
+          githubErr: 'Erreur lors de la création du dossier GitHub.',
           exportJsonBtn: 'Sauvegarde (.json)',
           importJsonBtn: 'Restaurer (.json)',
           jsonStatusWin: '<strong>Sauvegarde JSON automatique active :</strong> données, notes et réglages enregistrés dans <code>ghost_data.json</code>.',
@@ -1719,8 +1747,8 @@
           jsonImported: 'Sauvegarde JSON restaurée avec succès.',
           jsonImportErr: 'Fichier JSON invalide ou corrompu.',
           clearChatBtn: 'Effacer l\'historique du chat',
-          testVoicePhrase: 'Bonjour, je suis Ghost. Les commandes vocales Windows et iOS sont actives et prêtes.',
-          welcomeMsg: 'Bonjour ! Je suis Ghost, votre application vocale unifiée sans clé API. Appuyez sur le bouton rouge ou Espace pour parler : contrôle Windows et iOS, calculs, conversions, minuteurs, notes vocales et nettoyage Word.',
+          testVoicePhrase: 'Bonjour, je suis Ghost, un cadeau offert par Emanuele Zavagnin. Les commandes vocales sont actives et prêtes.',
+          welcomeMsg: 'Bonjour ! Je suis Ghost, un cadeau offert par Emanuele Zavagnin : gratuit, 100 % local et sans clé API. Appuyez sur le bouton rouge ou Espace pour parler : contrôle Windows et iOS, calculs, conversions, minuteurs, notes vocales et nettoyage Word.',
           youLabel: 'Vous',
           replay: 'Réécouter',
           copy: 'Copier',
@@ -1844,7 +1872,8 @@
           badgeWin: 'Windows Protegido',
           badgeLocal: 'Local',
           badgeIos: 'iOS',
-          subtitle: 'Asistente de Voz Local · Control Windows & iOS',
+          subtitle: 'Asistente de Voz Local · Un regalo de Emanuele Zavagnin (MIT)',
+          ossCredit: '🎁 <strong style="color:#FFFFFF;">Un regalo de Emanuele Zavagnin (2026)</strong><br>Ghost v1.1 Llave en Mano (Windows, Android &amp; iOS). Software libre y gratuito (Licencia MIT), cero claves API, 100 % local.',
           tabAssistant: 'Asistente',
           tabControl: 'Control Windows & iOS',
           tabNotes: 'Notas y Estudio Word',
@@ -1873,7 +1902,15 @@
           pitchLabel: 'Tono de la voz',
           paceNames: { '0.88': 'Calma', '0.96': 'Equilibrada', '1.08': 'Fluida' },
           testVoiceBtn: 'Escuchar voz de prueba',
-          exportIosBtn: 'Exportar versión iOS (.html)',
+          exportIosBtn: 'Exportar iOS (.html)',
+          exportAndroidBtn: 'Exportar Android (.html)',
+          turnkeyTitle: 'Herramientas Llave en Mano (Windows)',
+          shortcutBtn: '🖥️ Crear Icono en el Escritorio',
+          shortcutOk: '¡Icono de Ghost creado en el Escritorio!',
+          shortcutErr: 'No se pudo crear el acceso directo en el Escritorio.',
+          githubBtn: '📦 Crear Carpeta GitHub (13 archivos)',
+          githubOk: (p) => `Carpeta GitHub lista (13 archivos): ${p}`,
+          githubErr: 'Error al crear la carpeta de GitHub.',
           exportJsonBtn: 'Respaldo (.json)',
           importJsonBtn: 'Restaurar (.json)',
           jsonStatusWin: '<strong>Guardado automático JSON activo:</strong> datos, notas y ajustes guardados en <code>ghost_data.json</code>.',
@@ -1881,8 +1918,8 @@
           jsonImported: 'Respaldo JSON restaurado correctamente.',
           jsonImportErr: 'Archivo JSON no válido o dañado.',
           clearChatBtn: 'Borrar historial del chat',
-          testVoicePhrase: 'Hola, soy Ghost. Los comandos de voz para Windows y iOS están listos.',
-          welcomeMsg: '¡Hola! Soy Ghost, tu aplicación de voz unificada sin clave API. Pulsa el botón rojo o Espacio para hablar: control Windows y iOS, cálculos, conversiones, temporizadores, notas de voz y limpieza para Word.',
+          testVoicePhrase: 'Hola, soy Ghost, un regalo de Emanuele Zavagnin. Los comandos de voz están activos y listos.',
+          welcomeMsg: '¡Hola! Soy Ghost, un regalo de Emanuele Zavagnin: gratuito, 100 % local y sin clave API. Pulsa el botón rojo o Espacio para hablar: control Windows y iOS, cálculos, conversiones, temporizadores, notas de voz y limpieza para Word.',
           youLabel: 'Tú',
           replay: 'Repetir',
           copy: 'Copiar',
@@ -2006,7 +2043,8 @@
           badgeWin: 'Windows Protected',
           badgeLocal: 'Local',
           badgeIos: 'iOS',
-          subtitle: 'Local Voice Assistant · Windows & iOS Control',
+          subtitle: 'Local Voice Assistant · A gift from Emanuele Zavagnin (MIT)',
+          ossCredit: '🎁 <strong style="color:#FFFFFF;">A gift from Emanuele Zavagnin (2026)</strong><br>Ghost v1.1 All-in-One (Windows, Android &amp; iOS). Free &amp; open-source software (MIT License), zero API keys, 100% local.',
           tabAssistant: 'Assistant',
           tabControl: 'Windows & iOS Control',
           tabNotes: 'Notes & Word Studio',
@@ -2035,7 +2073,15 @@
           pitchLabel: 'Voice pitch',
           paceNames: { '0.88': 'Calm', '0.96': 'Balanced', '1.08': 'Fluid' },
           testVoiceBtn: 'Play sample voice',
-          exportIosBtn: 'Export iOS Version (.html)',
+          exportIosBtn: 'Export iOS (.html)',
+          exportAndroidBtn: 'Export Android (.html)',
+          turnkeyTitle: 'Turnkey Tools (Windows)',
+          shortcutBtn: '🖥️ Create Desktop Icon',
+          shortcutOk: 'Ghost Desktop shortcut created!',
+          shortcutErr: 'Could not create Desktop shortcut.',
+          githubBtn: '📦 Create GitHub Folder (13 files)',
+          githubOk: (p) => `GitHub folder ready (13 files): ${p}`,
+          githubErr: 'Could not create GitHub folder.',
           exportJsonBtn: 'Backup (.json)',
           importJsonBtn: 'Restore (.json)',
           jsonStatusWin: '<strong>Automatic JSON saving active:</strong> notes, chat, and settings are synced to <code>ghost_data.json</code> in the app folder.',
@@ -2043,8 +2089,8 @@
           jsonImported: 'JSON backup restored successfully.',
           jsonImportErr: 'Invalid or corrupted JSON file.',
           clearChatBtn: 'Clear chat history',
-          testVoicePhrase: 'Hello, I am Ghost. Voice commands for Windows and iOS are active and ready.',
-          welcomeMsg: 'Hello! I am Ghost, your unified local voice application with no API key required. Press the red button or Spacebar to talk: Windows & iOS control, math, unit conversions, timers, voice notes, and Word text cleaning.',
+          testVoicePhrase: 'Hello, I am Ghost, a gift from Emanuele Zavagnin. Voice commands are active and ready to help you.',
+          welcomeMsg: 'Hello! I am Ghost, a gift from Emanuele Zavagnin: free, 100% local, and with zero API keys required. Press the red button or Spacebar to talk: Windows & iOS control, math, unit conversions, timers, voice notes, and Word text cleaning.',
           youLabel: 'You',
           replay: 'Replay',
           copy: 'Copy',
@@ -2884,7 +2930,7 @@
 
       function exportChat() {
         const t = I18N[state.lang];
-        const lines = [`GHOST — ${t.langName} (${new Date().toLocaleString(t.locale)})\n==================================================\n`];
+        const lines = [`GHOST by Emanuele Zavagnin (MIT) — ${t.langName} (${new Date().toLocaleString(t.locale)})\n==================================================\n`];
         state.messages.forEach(m => lines.push(`[${m.time}] ${m.role === 'user' ? t.youLabel.toUpperCase() : 'GHOST'}:\n${m.text}\n`));
         if (state.notes.length) {
           lines.push('\n--- NOTES ---\n');
@@ -2908,13 +2954,13 @@
         const clearIds = [
           'chat-feed', 'notes-list', 'logList', 'commands-grid', 'quick-chips',
           'slotsGrid', 'actionsGrid', 'winMediaGrid', 'winAppsGrid', 'select-voice',
-          'interim-text', 'mic-alert', 'ctrl-mic-alert', 'json-storage-status'
+          'interim-text', 'mic-alert', 'ctrl-mic-alert', 'json-storage-status', 'oss-credit-box'
         ];
         clearIds.forEach(id => {
           const el = clone.querySelector('#' + id);
           if (el) el.innerHTML = '';
         });
-        ['settings-modal', 'toast', 'timer-pill', 'btn-quit', 'targetWinBadge', 'mic-alert', 'ctrl-mic-alert'].forEach(id => {
+        ['settings-modal', 'toast', 'timer-pill', 'btn-quit', 'targetWinBadge', 'mic-alert', 'ctrl-mic-alert', 'turnkey-win-box', 'btn-export-android'].forEach(id => {
           const el = clone.querySelector('#' + id);
           if (el) el.classList.add('hidden');
         });
@@ -3235,10 +3281,15 @@
         $('ui-pace-label').textContent = t.paceLabel;
         $('ui-pitch-label').textContent = t.pitchLabel;
         $('btn-test-voice').textContent = t.testVoiceBtn;
-        $('btn-export-ios').textContent = '⬇ ' + t.exportIosBtn;
+        $('btn-export-ios').textContent = '🍎 ' + t.exportIosBtn;
+        $('btn-export-android').textContent = '🤖 ' + t.exportAndroidBtn;
+        $('ui-turnkey-title').textContent = t.turnkeyTitle;
+        $('btn-create-shortcut').textContent = t.shortcutBtn;
+        $('btn-export-github').textContent = t.githubBtn;
         $('btn-export-json').textContent = '💾 ' + t.exportJsonBtn;
         $('btn-import-json').textContent = '📂 ' + t.importJsonBtn;
         $('json-storage-status').innerHTML = state.winBackend ? t.jsonStatusWin : t.jsonStatusLocal;
+        if ($('oss-credit-box')) $('oss-credit-box').innerHTML = t.ossCredit;
         $('btn-clear-chat').textContent = t.clearChatBtn;
 
         $('ui-notes-title').textContent = t.notesTitle;
@@ -3997,6 +4048,47 @@
         reader.readAsText(file, 'UTF-8');
       };
       $('btn-export-ios').onclick = exportIosHtml;
+      $('btn-export-android').onclick = async () => {
+        if (!state.winBackend) return;
+        try {
+          const res = await apiFetch('/export-android');
+          if (res.ok) {
+            const androidHtml = await res.text();
+            exportTextFile('Ghost_Android.html', androidHtml, 'text/html;charset=utf-8');
+          }
+        } catch (e) {}
+      };
+      $('btn-create-shortcut').onclick = async () => {
+        if (!state.winBackend) return;
+        try {
+          const res = await apiFetch('/create-shortcut', { method: 'POST' });
+          const d = await res.json();
+          if (res.ok && d && d.ok) {
+            showToast(I18N[state.lang].shortcutOk);
+            if (state.autoSpeak) speak(I18N[state.lang].shortcutOk, false);
+          } else {
+            showToast(I18N[state.lang].shortcutErr);
+          }
+        } catch (e) {
+          showToast(I18N[state.lang].shortcutErr);
+        }
+      };
+      $('btn-export-github').onclick = async () => {
+        if (!state.winBackend) return;
+        try {
+          const res = await apiFetch('/export-github', { method: 'POST' });
+          const d = await res.json();
+          if (res.ok && d && d.ok) {
+            const msg = I18N[state.lang].githubOk(d.path || 'Ghost_GitHub_v1.1');
+            showToast(msg);
+            if (state.autoSpeak) speak(msg, false);
+          } else {
+            showToast(I18N[state.lang].githubErr);
+          }
+        } catch (e) {
+          showToast(I18N[state.lang].githubErr);
+        }
+      };
       $('btn-clear-chat').onclick = () => executeQuickCommand(4);
 
       $('btn-quit').onclick = async () => {
@@ -4113,6 +4205,8 @@
                 state.winBackend = true;
                 state.platformMode = 'windows';
                 $('btn-quit').classList.remove('hidden');
+                $('turnkey-win-box').classList.remove('hidden');
+                $('btn-export-android').classList.remove('hidden');
                 await loadBackendState();
                 applyLanguage();
                 updateTargetBadge(d.targetWindow || '');

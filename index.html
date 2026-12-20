@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="description" content="Ghost Open Source (MIT) — Local Voice Assistant & Device Controller for Windows, iOS, and Android. Zero API keys." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="ghost-icon.svg" />
+  <title>Ghost — Un regalo da Emanuele Zavagnin (Windows · Android · iOS)</title>
+  <style>
+    :root {
+      --bg: #09090B;
+      --card: #121216;
+      --card-hover: #18181E;
+      --white: #FFFFFF;
+      --muted: #A1A1AA;
+      --border: #27272F;
+      --red: #CC1D24;
+      --red-bright: #E1252C;
+      --red-dark: #9E141A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, #09090B 0%, var(--red) 45%, var(--red-bright) 55%, #09090B 100%);
+    }
+    header {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 20px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: #141418; border: 2px solid var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 22px; position: relative;
+      box-shadow: 0 0 22px rgba(204, 29, 36, 0.25);
+    }
+    .logo::after {
+      content: ""; position: absolute; bottom: 5px; right: 5px;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--red-bright);
+    }
+    .brand h1 { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .lang-group {
+      display: inline-flex; gap: 4px; background: var(--card);
+      border: 1px solid var(--border); padding: 4px; border-radius: 10px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--red); color: var(--white); }
+    main {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      flex: 1;
+    }
+    .hero {
+      border: 1.5px solid var(--red);
+      background: linear-gradient(180deg, #14141A 0%, #0D0D11 100%);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      font-size: 11px; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: #1A1A22;
+    }
+    .pill.red { border-color: var(--red); background: rgba(204, 29, 36, 0.16); color: #FCA5A5; }
+    .hero h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .hero p { font-size: 15px; color: #D4D4D8; line-height: 1.6; max-width: 760px; }
+    .detect-bar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px;
+      background: var(--red); color: var(--white);
+      text-decoration: none; font-weight: 800; font-size: 14px;
+      border: 1.5px solid var(--red-bright);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 12px;
+      background: transparent; color: var(--white);
+      text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--white); }
+    button.btn-ghost { font-family: inherit; cursor: pointer; }
+    .gift-toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #141418; color: #FFFFFF; border: 1.5px solid var(--red-bright);
+      padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45); z-index: 99; display: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .card:hover { border-color: var(--red); transform: translateY(-2px); }
+    .card.recommended { border-color: var(--red-bright); box-shadow: 0 0 28px rgba(204, 29, 36, 0.18); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card h3 { font-size: 18px; font-weight: 900; }
+    .tag {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+      background: #1F1F27; color: #E4E4E7; border: 1px solid var(--border);
+    }
+    .card.recommended .tag { background: var(--red); border-color: var(--red); color: var(--white); }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .card ul { margin-left: 18px; font-size: 12.5px; color: #D4D4D8; line-height: 1.65; }
+    .features {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .features strong { color: var(--white); }
+    footer {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: #FCA5A5; text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo">G</div>
+      <div>
+        <h1>Ghost <span style="color:#E1252C;">v1.1</span></h1>
+        <p id="ui-header-sub">🎁 Un regalo da Emanuele Zavagnin · Licenza MIT · Zero API</p>
+      </div>
+    </div>
+    <div class="lang-group" role="group" aria-label="Language">
+      <button type="button" data-lang="fr" class="lang-btn active">FR</button>
+      <button type="button" data-lang="it" class="lang-btn">IT</button>
+      <button type="button" data-lang="es" class="lang-btn">ES</button>
+      <button type="button" data-lang="en" class="lang-btn">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pills">
+        <span class="pill red">MIT Open Source</span>
+        <span class="pill">Zero API Keys</span>
+        <span class="pill">100% Local</span>
+        <span class="pill">FR · IT · ES · EN</span>
+      </div>
+      <h2 id="ui-hero-title"></h2>
+      <p id="ui-hero-desc"></p>
+      <div class="detect-bar">
+        <a id="ui-auto-cta" class="btn-primary" href="Ghost_Android.html"></a>
+        <button id="ui-share-btn" type="button" class="btn-ghost"></button>
+        <a id="ui-card-btn" class="btn-ghost" href="BIGLIETTO_REGALO.txt" target="_blank" rel="noopener"></a>
+        <a id="ui-repo-btn" class="btn-ghost" href="https://github.com/emanuelezavagnin-ops/Ghost" target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card" id="card-win">
+        <div>
+          <div class="card-top">
+            <h3>Windows</h3>
+            <span class="tag" id="tag-win">Ghost.bat</span>
+          </div>
+          <p id="desc-win" style="margin:10px 0;"></p>
+          <ul id="list-win"></ul>
+        </div>
+        <a class="btn-primary" href="Ghost.bat" download="Ghost.bat" id="cta-win"></a>
+      </article>
+
+      <article class="card" id="card-android">
+        <div>
+          <div class="card-top">
+            <h3>Android</h3>
+            <span class="tag" id="tag-android">Chrome / PWA</span>
+          </div>
+          <p id="desc-android" style="margin:10px 0;"></p>
+          <ul id="list-android"></ul>
+        </div>
+        <a class="btn-primary" href="Ghost_Android.html" id="cta-android"></a>
+      </article>
+
+      <article class="card" id="card-ios">
+        <div>
+          <div class="card-top">
+            <h3>iOS (iPhone / iPad)</h3>
+            <span class="tag" id="tag-ios">Safari</span>
+          </div>
+          <p id="desc-ios" style="margin:10px 0;"></p>
+          <ul id="list-ios"></ul>
+        </div>
+        <a class="btn-primary" href="Ghost_iOS.html" id="cta-ios"></a>
+      </article>
+    </section>
+
+    <section class="features" id="ui-privacy-box"></section>
+  </main>
+
+  <footer>
+    <span>🎁 © 2026 Emanuele Zavagnin · MIT License</span>
+    <span>
+      <a href="BIGLIETTO_REGALO.txt" target="_blank" rel="noopener">Biglietto Regalo</a> ·
+      <a href="LICENSE">MIT License</a> ·
+      <a href="https://github.com/emanuelezavagnin-ops/Ghost" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+  <div id="gift-toast" class="gift-toast"></div>
+
+  <script>
+    (() => {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const detected = isIOS ? 'ios' : (isAndroid ? 'android' : 'win');
+
+      const I18N = {
+        fr: {
+          headerSub: '🎁 Un cadeau d\'Emanuele Zavagnin · Licence MIT · Zéro API',
+          heroTitle: 'Assistant Vocal & Contrôle Rapide, 100 % Libre.',
+          heroDesc: 'Ghost fonctionne localement sur Windows, Android et iOS sans compte, sans abonnement et sans clé API. Commandes vocales, calculs, conversions, minuteur, notes dictées et nettoyeur de texte pour Word.',
+          repoBtn: 'Code source sur GitHub',
+          shareBtn: '🎁 Partager ce cadeau',
+          cardBtn: '💌 Carte Cadeau',
+          shareTitle: 'Ghost v1.1 — Un cadeau d\'Emanuele Zavagnin',
+          shareText: 'Je vous offre Ghost v1.1 : un assistant vocal 100 % gratuit et local (Windows, Android & iOS, zéro clé API, licence MIT).',
+          copiedMsg: 'Lien du cadeau copié ! Prêt à coller sur WhatsApp, e-mail ou réseaux sociaux.',
+          autoWin: '⬇ Télécharger Ghost.bat (Windows)',
+          autoAndroid: '▶ Ouvrir Ghost pour Android',
+          autoIos: '▶ Ouvrir Ghost pour iOS',
+          recTag: 'Recommandé ici',
+          descWin: 'Un seul fichier autonome avec serveur local protégé par jeton de session.',
+          listWin: ['Barre des tâches (Win + 1..9, 0)', 'Gestion intelligente des fenêtres & audio', 'Sauvegarde locale automatique (ghost_data.json)'],
+          ctaWin: '⬇ Télécharger Ghost.bat',
+          descAndroid: 'Optimisé pour Google Chrome Android et installable sur l\'écran d\'accueil.',
+          listAndroid: ['10 Apps rapides (packages Android & intent://)', '8 actions système (Téléphone, SMS, Caméra, Wi-Fi...)', 'Batterie, écran actif, vibration & partage natif'],
+          ctaAndroid: '▶ Lancer Ghost Android',
+          descIos: 'Page web autonome dédiée à Safari sur iPhone et iPad.',
+          listIos: ['10 Apps rapides via URL Schemes', 'Compatible Apple Raccourcis (Shortcuts)', 'Ajoutable sur l\'écran d\'accueil en un geste'],
+          ctaIos: '▶ Lancer Ghost iOS',
+          privacy: '<strong>Confidentialité & Transparence :</strong> Ghost est distribué sous licence libre <strong>MIT</strong>. Aucune télémétrie, aucune clé API, aucune base de données distante : vos notes et réglages restent localement sur votre appareil.'
+        },
+        it: {
+          headerSub: '🎁 Un regalo da Emanuele Zavagnin · Licenza MIT · Zero API',
+          heroTitle: 'Assistente Vocale & Controllo Rapido, 100% Libero.',
+          heroDesc: 'Ghost funziona in locale su Windows, Android e iOS senza account, senza abbonamenti e senza chiavi API. Comandi vocali, calcoli, conversioni, timer, note dettate e pulitore testo per Word.',
+          repoBtn: 'Codice sorgente su GitHub',
+          shareBtn: '🎁 Condividi questo regalo',
+          cardBtn: '💌 Biglietto Regalo',
+          shareTitle: 'Ghost v1.1 — Un regalo da Emanuele Zavagnin',
+          shareText: 'Ti regalo Ghost v1.1: assistente vocale 100% gratuito e locale (Windows, Android e iOS, zero chiavi API, licenza MIT).',
+          copiedMsg: 'Link del regalo copiato! Pronto da incollare su WhatsApp, Email o Social.',
+          autoWin: '⬇ Scarica Ghost.bat (Windows)',
+          autoAndroid: '▶ Apri Ghost per Android',
+          autoIos: '▶ Apri Ghost per iOS',
+          recTag: 'Consigliato qui',
+          descWin: 'Un unico file autonomo con server locale protetto da token di sessione.',
+          listWin: ['Barra applicazioni (Win + 1..9, 0)', 'Gestione intelligente finestre & audio', 'Salvataggio automatico locale (ghost_data.json)'],
+          ctaWin: '⬇ Scarica Ghost.bat',
+          descAndroid: 'Ottimizzato per Google Chrome Android e installabile sulla schermata Home.',
+          listAndroid: ['10 App rapide (package Android & intent://)', '8 comandi sistema (Telefono, SMS, Fotocamera, Wi-Fi...)', 'Batteria, schermo acceso, vibrazione & condivisione'],
+          ctaAndroid: '▶ Apri Ghost Android',
+          descIos: 'Pagina web autonoma dedicata a Safari su iPhone e iPad.',
+          listIos: ['10 App rapide tramite URL Scheme', 'Compatibile con Apple Comandi Rapidi', 'Aggiungibile alla schermata Home in un tocco'],
+          ctaIos: '▶ Apri Ghost iOS',
+          privacy: '<strong>Privacy & Trasparenza:</strong> Ghost è distribuito con licenza libera <strong>MIT</strong>. Nessuna telemetria, nessuna chiave API, nessun server esterno: le tue note e impostazioni restano in locale sul tuo dispositivo.'
+        },
+        es: {
+          headerSub: '🎁 Un regalo de Emanuele Zavagnin · Licencia MIT · Cero API',
+          heroTitle: 'Asistente de Voz y Control Rápido, 100 % Libre.',
+          heroDesc: 'Ghost funciona localmente en Windows, Android e iOS sin cuenta, sin suscripción y sin claves API. Comandos de voz, cálculos, conversiones, temporizador, notas dictadas y limpiador para Word.',
+          repoBtn: 'Código fuente en GitHub',
+          shareBtn: '🎁 Compartir este regalo',
+          cardBtn: '💌 Tarjeta Regalo',
+          shareTitle: 'Ghost v1.1 — Un regalo de Emanuele Zavagnin',
+          shareText: 'Te regalo Ghost v1.1: asistente de voz 100 % gratuito y local (Windows, Android e iOS, cero claves API, licencia MIT).',
+          copiedMsg: '¡Enlace del regalo copiado! Listo para compartir por WhatsApp, correo o redes.',
+          autoWin: '⬇ Descargar Ghost.bat (Windows)',
+          autoAndroid: '▶ Abrir Ghost para Android',
+          autoIos: '▶ Abrir Ghost para iOS',
+          recTag: 'Recomendado aquí',
+          descWin: 'Un único archivo autónomo con servidor local protegido por token de sesión.',
+          listWin: ['Barra de tareas (Win + 1..9, 0)', 'Gestión inteligente de ventanas y audio', 'Guardado local automático (ghost_data.json)'],
+          ctaWin: '⬇ Descargar Ghost.bat',
+          descAndroid: 'Optimizado para Google Chrome Android e instalable en la pantalla de inicio.',
+          listAndroid: ['10 Apps rápidas (paquetes Android e intent://)', '8 acciones del sistema (Teléfono, SMS, Cámara, Wi-Fi...)', 'Batería, pantalla activa, vibración y compartir'],
+          ctaAndroid: '▶ Abrir Ghost Android',
+          descIos: 'Página web autónoma dedicada a Safari en iPhone y iPad.',
+          listIos: ['10 Apps rápidas con URL Schemes', 'Compatible con Atajos de Apple', 'Añadible a la pantalla de inicio al instante'],
+          ctaIos: '▶ Abrir Ghost iOS',
+          privacy: '<strong>Privacidad y Transparencia:</strong> Ghost se distribuye bajo licencia libre <strong>MIT</strong>. Sin telemetría, sin claves API y sin servidores externos: tus datos permanecen en tu dispositivo.'
+        },
+        en: {
+          headerSub: '🎁 A gift from Emanuele Zavagnin · MIT License · Zero API',
+          heroTitle: 'Voice Assistant & Quick Control, 100% Free & Open Source.',
+          heroDesc: 'Ghost runs locally on Windows, Android, and iOS with no account, no subscription, and zero API keys. Voice commands, math, unit conversions, timers, dictated notes, and a Markdown cleaner for Word.',
+          repoBtn: 'Source Code on GitHub',
+          shareBtn: '🎁 Share this gift',
+          cardBtn: '💌 Gift Card',
+          shareTitle: 'Ghost v1.1 — A gift from Emanuele Zavagnin',
+          shareText: 'Free local voice assistant for Windows, Android & iOS — zero API keys, MIT License.',
+          copiedMsg: 'Gift link copied! Ready to paste on WhatsApp, email, or social media.',
+          autoWin: '⬇ Download Ghost.bat (Windows)',
+          autoAndroid: '▶ Launch Ghost for Android',
+          autoIos: '▶ Launch Ghost for iOS',
+          recTag: 'Recommended here',
+          descWin: 'Single standalone file with a session-token protected local server.',
+          listWin: ['Taskbar slots (Win + 1..9, 0)', 'Smart target-window & audio controls', 'Automatic local JSON persistence (ghost_data.json)'],
+          ctaWin: '⬇ Download Ghost.bat',
+          descAndroid: 'Built for Google Chrome on Android and installable as a Home Screen PWA.',
+          listAndroid: ['10 quick apps (Android packages & intent://)', '8 system actions (Phone, SMS, Camera, Wi-Fi...)', 'Battery readout, Wake Lock, haptics & native share'],
+          ctaAndroid: '▶ Launch Ghost Android',
+          descIos: 'Standalone web app tailored for Safari on iPhone and iPad.',
+          listIos: ['10 quick apps via URL Schemes', 'Compatible with Apple Shortcuts', 'One-tap Add to Home Screen support'],
+          ctaIos: '▶ Launch Ghost iOS',
+          privacy: '<strong>Privacy & Transparency:</strong> Ghost is released under the <strong>MIT License</strong>. No telemetry, no API keys, no remote backend: your notes and settings stay locally on your device.'
+        }
+      };
+
+      const browserLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+      let currentLang = I18N[browserLang] ? browserLang : 'fr';
+
+      function render() {
+        const t = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.getElementById('ui-header-sub').textContent = t.headerSub;
+        document.getElementById('ui-hero-title').textContent = t.heroTitle;
+        document.getElementById('ui-hero-desc').textContent = t.heroDesc;
+        document.getElementById('ui-repo-btn').textContent = t.repoBtn;
+        document.getElementById('ui-share-btn').textContent = t.shareBtn;
+        document.getElementById('ui-card-btn').textContent = t.cardBtn;
+        document.getElementById('desc-win').textContent = t.descWin;
+        document.getElementById('list-win').innerHTML = t.listWin.map(x => `<li>${x}</li>`).join('');
+        document.getElementById('cta-win').textContent = t.ctaWin;
+        document.getElementById('desc-android').textContent = t.descAndroid;
+        document.getElementById('list-android').innerHTML = t.listAndroid.map(x => `<li>${x}</li>`).join('');
+        document.getElementById('cta-android').textContent = t.ctaAndroid;
+        document.getElementById('desc-ios').textContent = t.descIos;
+        document.getElementById('list-ios').innerHTML = t.listIos.map(x => `<li>${x}</li>`).join('');
+        document.getElementById('cta-ios').textContent = t.ctaIos;
+        document.getElementById('ui-privacy-box').innerHTML = t.privacy;
+
+        const cta = document.getElementById('ui-auto-cta');
+        ['win', 'android', 'ios'].forEach(k => document.getElementById('card-' + k).classList.remove('recommended'));
+        document.getElementById('card-' + detected).classList.add('recommended');
+        document.getElementById('tag-win').textContent = detected === 'win' ? t.recTag : 'Ghost.bat';
+        document.getElementById('tag-android').textContent = detected === 'android' ? t.recTag : 'Chrome / PWA';
+        document.getElementById('tag-ios').textContent = detected === 'ios' ? t.recTag : 'Safari';
+
+        if (detected === 'win') {
+          cta.textContent = t.autoWin; cta.href = 'Ghost.bat'; cta.setAttribute('download', 'Ghost.bat');
+        } else if (detected === 'android') {
+          cta.textContent = t.autoAndroid; cta.href = 'Ghost_Android.html'; cta.removeAttribute('download');
+        } else {
+          cta.textContent = t.autoIos; cta.href = 'Ghost_iOS.html'; cta.removeAttribute('download');
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+      }
+
+      let toastT = null;
+      function showGiftToast(msg) {
+        const el = document.getElementById('gift-toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(toastT);
+        toastT = setTimeout(() => { el.style.display = 'none'; }, 3400);
+      }
+
+      document.getElementById('ui-share-btn').onclick = async () => {
+        const t = I18N[currentLang];
+        const shareUrl = location.href.startsWith('http') ? location.href : 'https://emanuelezavagnin-ops.github.io/Ghost/';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: t.shareTitle, text: t.shareText, url: shareUrl });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(shareUrl);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showGiftToast(t.copiedMsg);
+        } catch (e) {
+          showGiftToast(shareUrl);
+        }
+      };
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.onclick = () => { currentLang = b.dataset.lang; render(); };
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

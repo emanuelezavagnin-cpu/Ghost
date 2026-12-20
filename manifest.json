@@ -1,0 +1,18 @@
+{
+  "name": "Ghost — Open Source Voice Assistant",
+  "short_name": "Ghost",
+  "description": "Free & Open Source (MIT) local voice assistant and device controller for Windows, Android, and iOS. Zero API keys.",
+  "start_url": "./Ghost_Android.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "icons": [
+    {
+      "src": "ghost-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
