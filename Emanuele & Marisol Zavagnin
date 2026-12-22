@@ -1,0 +1,60 @@
+================================================================
+  GHOST v1.1 — UN REGALO DA EMANUELE ZAVAGNIN
+  GHOST v1.1 — UN CADEAU D'EMANUELE ZAVAGNIN
+================================================================
+
+[IT]
+Benvenuto in Ghost, un assistente vocale e pannello di controllo
+rapido 100% locale, gratuito, Open Source (licenza MIT) e senza
+alcuna chiave API, account o abbonamento.
+
+AVVIO RAPIDO SU WINDOWS 11 (versione testata):
+1. Scarica il file Ghost.bat dal portale e avvialo con doppio clic.
+2. Se Windows SmartScreen mostra un avviso di protezione (normale
+   per uno script open source non firmato), clicca su
+   "Ulteriori informazioni" e poi su "Esegui comunque".
+
+VERSIONI MOBILE (iOS / Android):
+Le interfacce web dedicate (Ghost_iOS.html e Ghost_Android.html)
+sono accessibili direttamente dal portale e aggiungibili alla
+schermata Home dal browser. Nota: la versione v1.1 e stata
+testata direttamente su PC Windows 11.
+
+PRIVACY:
+Nessuna telemetria e nessun server esterno. Tutte le tue note e
+impostazioni restano salvate solo sul tuo dispositivo (in locale
+nel file ghost_data.json su Windows).
+
+Grazie di cuore a chiunque utilizzera o condividiera Ghost.
+Con gratitudine,
+Emanuele Zavagnin
+
+----------------------------------------------------------------
+
+[FR]
+Bienvenue dans Ghost, un assistant vocal et panneau de controle
+rapide 100 % local, gratuit, Open Source (licence MIT) et sans
+cle API, sans compte et sans abonnement.
+
+DEMARRAGE RAPIDE SUR WINDOWS 11 (version testee) :
+1. Telechargez le fichier Ghost.bat depuis le portail et lancez-le
+   par double-clic.
+2. Si Windows SmartScreen affiche un avertissement (normal pour un
+   script open source non signe), cliquez sur "Informations
+   complementaires" puis sur "Executer quand meme".
+
+VERSIONS MOBILES (iOS / Android) :
+Les interfaces web dediees (Ghost_iOS.html et Ghost_Android.html)
+sont accessibles directement depuis le portail et ajoutables a
+l'ecran d'accueil depuis le navigateur. Note : la version v1.1 a
+ete testee directement sur PC Windows 11.
+
+CONFIDENTIALITE :
+Aucune telemetrie et aucun serveur distant. Toutes vos notes et
+preferences restent enregistrees uniquement sur votre appareil
+(localement dans le fichier ghost_data.json sur Windows).
+
+Merci a toutes celles et ceux qui utiliseront ou partageront Ghost.
+Avec gratitude,
+Emanuele Zavagnin
+================================================================
