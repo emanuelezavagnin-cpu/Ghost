@@ -1,3 +1,4 @@
+[gemini-code-1798080072878.md](https://github.com/user-attachments/files/36787093/gemini-code-1798080072878.md)
 # Ghost — Open Source Voice Assistant & Control (Windows · Android · iOS)
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-CC1D24.svg?style=flat-square)
@@ -8,8 +9,11 @@
 
 **Ghost** is a free, local, **Open Source (MIT License)** voice assistant and rapid controller for **Windows, Android, and iOS** — built to run with **zero installation, zero accounts, and zero API keys**.
 
-* **Live Portal (GitHub Pages):** `
-* **Author:** Emanuele Zavagnin (2026) emanuelezavagnin-cpu
+[gemini-code-1798080072878.md](https://github.com/user-attachments/files/36787122/gemini-code-1798080072878.md)
+
+- **Live Portal (GitHub Pages):** https://emanuelezavagnin-cpu.github.io/Ghost/
+- **Author:** Emanuele & Marisol Zavagnin (2026)
+* 
 
 ---
 
