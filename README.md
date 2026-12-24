@@ -8,8 +8,8 @@
 
 **Ghost** is a free, local, **Open Source (MIT License)** voice assistant and rapid controller for **Windows, Android, and iOS** — built to run with **zero installation, zero accounts, and zero API keys**.
 
-* **Live Portal (GitHub Pages):** `https://emanuelezavagnin-ops.github.io/Ghost/`
-* **Author:** Emanuele Zavagnin (2026)
+* **Live Portal (GitHub Pages):** `
+* **Author:** Emanuele Zavagnin (2026) emanuelezavagnin-cpu
 
 ---
 
